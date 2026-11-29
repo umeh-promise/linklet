@@ -27,16 +27,18 @@ Build and start the application:
 
 ```bash
 docker build -t url-shortener .
-docker run --rm -p 8000:80 \
+docker run --rm -p 8000:10000 \
   -e APP_KEY="$(php artisan key:generate --show)" \
   -e DB_DATABASE=/var/lib/url-shortener/database.sqlite \
   -v url-shortener-db:/var/lib/url-shortener \
   url-shortener
 ```
 
-The container runs database migrations at startup. The app is available at
-<http://localhost:8000>, and SQLite data is stored in the `url-shortener-db`
-Docker volume.
+The container listens on `PORT` (10000 by default) and runs database
+migrations at startup. The app is available at <http://localhost:8000>, and
+SQLite data is stored in the `url-shortener-db` Docker volume. On Render, set
+`APP_KEY` and provide the linked PostgreSQL connection as `DATABASE_URL`; the
+entrypoint maps it to Laravel's PostgreSQL connection settings.
 
 ## Learning Laravel
 
