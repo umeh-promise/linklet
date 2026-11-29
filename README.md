@@ -21,6 +21,23 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Run with Docker
+
+Build and start the application:
+
+```bash
+docker build -t url-shortener .
+docker run --rm -p 8000:80 \
+  -e APP_KEY="$(php artisan key:generate --show)" \
+  -e DB_DATABASE=/var/lib/url-shortener/database.sqlite \
+  -v url-shortener-db:/var/lib/url-shortener \
+  url-shortener
+```
+
+The container runs database migrations at startup. The app is available at
+<http://localhost:8000>, and SQLite data is stored in the `url-shortener-db`
+Docker volume.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
